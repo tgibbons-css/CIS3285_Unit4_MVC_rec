@@ -3,16 +3,6 @@ using System.Collections.Generic;
 
 namespace Unit4_MVC_rec.Models
 {
-    public interface IStudentCRUDInterface
-    {
-        List<StudentModel> getAllStudents();
-        StudentModel? getStudentById(int id);
-        StudentModel getOneStudent(int index);
-        void AddStudent(StudentModel newStudent);
-        void DeleteStudent(int studentId);
-        void UpdateStudent(int studentId, StudentModel updatedStudent);
-    }
-
     public class StudentRepository : IStudentCRUDInterface
     {
 
@@ -37,7 +27,7 @@ namespace Unit4_MVC_rec.Models
         }
 
 
-        public StudentModel? getStudentById(int id)
+        public IStudentInterface getStudentById(int id)
         {
             // return myStudents.Find(student => student.Id == id);
             //Console.WriteLine("Getting student with id = " + id);
@@ -55,10 +45,10 @@ namespace Unit4_MVC_rec.Models
 
         }
 
-        private StudentModel nullStudent()
+        private IStudentInterface nullStudent()
         {
             // create a null student
-            StudentModel nullStudent = new StudentModel(-1, "Null Student", -999);
+            IStudentInterface nullStudent = new NullStudent();
             return nullStudent;
         }
 

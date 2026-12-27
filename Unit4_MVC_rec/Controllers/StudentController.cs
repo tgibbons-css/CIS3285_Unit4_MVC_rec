@@ -19,8 +19,8 @@ namespace Unit4_MVC_rec.Controllers
 
         public IActionResult Details(int id)
         {
-            StudentModel? student = studentRepo.getStudentById(id);
-            if (student == null)
+            IStudentInterface student = studentRepo.getStudentById(id);
+            if (student is NullStudent)
             {
                 return NotFound();
             }
@@ -36,7 +36,7 @@ namespace Unit4_MVC_rec.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Add(StudentModel student)
         {
-            if (studentRepo.getStudentById(student.Id) != null)
+            if (studentRepo.getStudentById(student.Id) is not NullStudent)
             {
                 ModelState.AddModelError(nameof(student.Id), "A student with this ID already exists.");
             }
@@ -47,8 +47,8 @@ namespace Unit4_MVC_rec.Controllers
 
         public IActionResult Edit(int id)
         {
-            StudentModel? student = studentRepo.getStudentById(id);
-            if (student == null)
+            IStudentInterface student = studentRepo.getStudentById(id);
+            if (student is NullStudent)
             {
                 return NotFound();
             }
@@ -65,7 +65,7 @@ namespace Unit4_MVC_rec.Controllers
                 return BadRequest();
             }
 
-            if (studentRepo.getStudentById(id) == null)
+            if (studentRepo.getStudentById(id) is NullStudent)
             {
                 return NotFound();
             }
@@ -81,8 +81,8 @@ namespace Unit4_MVC_rec.Controllers
 
         public IActionResult Delete(int id)
         {
-            StudentModel? student = studentRepo.getStudentById(id);
-            if (student == null)
+            IStudentInterface student = studentRepo.getStudentById(id);
+            if (student is NullStudent)
             {
                 return NotFound();
             }
@@ -94,7 +94,7 @@ namespace Unit4_MVC_rec.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            if (studentRepo.getStudentById(id) == null)
+            if (studentRepo.getStudentById(id) is NullStudent)
             {
                 return NotFound();
             }
